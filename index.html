@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noël 2026 - Jargeau</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- modales -->
+<div id="modalConvives" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.7); animation: fadeIn 0.3s;">
+    <div style="background:white; margin:15% auto; padding:20px; width:90%; max-width:350px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.5); animation: slideUp 0.3s;">
+        <h3 style="margin-top:0;">👥 <span id="titreModalConvives"></span></h3>
+        
+        <label style="font-size:0.8em; color:gray;">Combien serez-vous ? :</label>
+        <input type="number" id="editNbConvives" min="0" step="0.5" style="width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+        <p style="font-size:0.75em; color:gray; margin-top:-5px; margin-bottom:15px;">Adulte = 1, Enfant (-10 ans) = 0.5</p>
+
+        <label style="font-size:0.8em; color:gray; font-weight:bold;">Présences & couchage (Jargeau) :</label>
+        <div style="display:flex; justify-content: space-around; flex-wrap:wrap; gap:8px; background:#f9f9f9; padding:10px; border-radius:5px; border:1px solid #eee; margin-top:5px;">
+            <label style="cursor:pointer; font-size:0.9em;"><input type="checkbox" id="editCheckSoir"> 🌙 Soir (26 déc.)</label>
+            <label style="cursor:pointer; font-size:0.9em;"><input type="checkbox" id="editCheckMidi"> ☀️ Midi (27 déc.)</label>
+            <label style="cursor:pointer; font-size:0.9em;"><input type="checkbox" id="editCheckJargeau"> 🛏️ Dort à Jargeau</label>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <button onclick="validerModifConvives()" style="background:#8b1e24; color:white; flex:1; padding:10px; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">Enregistrer</button>
+            <button onclick="fermerModaleConvives()" style="background:#95a5a6; color:white; flex:1; padding:10px; border:none; border-radius:5px; cursor:pointer;">Annuler</button>
+        </div>
+    </div>
+</div>
+
+<div id="modalLivreDor" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.7); animation: fadeIn 0.3s;">
+    <div style="background:white; margin:10% auto; padding:20px; width:95%; max-width:500px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.5); animation: slideUp 0.3s;">
+        <h3 style="margin-top:0;">📖 Modifier votre message</h3>
+        <label style="font-size:0.8em; color:gray;">Votre petit mot :</label>
+        <textarea id="editCom" style="width:100%; height:150px; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; font-family:inherit; resize:vertical;"></textarea>
+
+        <div style="display:flex; gap:10px; margin-top:15px;">
+            <button onclick="validerModifCom()" style="background:#feca57; color:#2c3e50; flex:1; font-weight:bold;">Mettre à jour</button>
+            <button onclick="fermerModaleLivreDor()" style="background:#95a5a6; color:white; flex:1;">Annuler</button>
+        </div>
+    </div>
+</div>
+
+<div id="modalEdition" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.7);">
+    <div style="background:white; margin:10% auto; padding:20px; width:90%; max-width:400px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.5);">
+        <h3 style="margin-top:0;">Modifier le plat</h3>
+
+        <label style="font-size:0.8em;">Nom du plat :</label>
+        <input type="text" id="editPlatNom">
+
+        <label style="font-size:0.8em;">Nombre de parts :</label>
+        <input type="number" id="editPlatParts" min="0">
+
+        <label style="font-size:0.8em;">Catégorie :</label>
+        <select id="editPlatCat" style="width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+            <option value="apero">🍹 Apéro</option>
+            <option value="entree">🥗 Entrée</option>
+            <option value="platPrincipal">🥘 Plat</option>
+            <option value="dessert">🍰 Dessert</option>
+            <option value="autre">📦 Autre</option>
+        </select>
+
+        <div style="display:flex; gap:10px; margin-top:15px;">
+            <button onclick="validerModifModale()" style="background:#1b4332; color:white;">Enregistrer</button>
+            <button onclick="fermerModale()" style="background:#e74c3c; color:white;">Annuler</button>
+        </div>
+    </div>
+</div>
+<!-- fin des modales -->
+
+<!-- bandeau des stats -->
+<div class="header-info">
+    <div id="countdown">🎄 Noël 2026 - Jargeau 🎅</div>
+    <div class="stats-bar">
+        <div class="stat-item">🌙 Soir (26) : <b id="stat-soir">0</b></div>
+        <div class="stat-item">☀️ Midi (27) : <b id="stat-midi">0</b></div>
+        <div class="stat-item">🛏️ Jargeau : <b id="stat-jargeau">0</b></div>
+        <div class="stat-item">👥 Parts : <b id="stat-total">0</b></div>
+        <div class="stat-item">🍹 Apéro : <b id="stat-apero">0</b></div>
+        <div class="stat-item">🥗 Entrées : <b id="stat-entrees">0</b></div>
+        <div class="stat-item">🥘 Plats : <b id="stat-plats">0</b></div>
+        <div class="stat-item">🍰 Desserts : <b id="stat-desserts">0</b></div>
+        <button onclick="ouvrirAdmin()" style="background:#444; color:white; padding:5px 12px; font-size:0.85em; border-radius:15px; flex:none; width:auto;">⚙️ Admin</button>
+    </div>
+</div>
+<!-- fin du bandeau de stats -->
+
+<div class="intro-box">
+    <h1>🎄 Noël 2026 à Jargeau 🎁</h1>
+    <p>Afin de nous organiser au mieux pour le dîner du <strong>26 décembre au soir</strong> et le déjeuner du <strong>27 décembre au midi</strong>, merci de remplir le formulaire.<br/>
+        Indiquez vos présences, si vous dormez à Jargeau et ce que vous souhaitez apporter.<br/>
+        N'hésitez pas à consulter toute la page avant de saisir vos informations.</p>
+</div>
+
+<div class="container">
+    <div class="formulaire" id="form-scroll" style="
+        background-color: rgba(255, 253, 240, 0.85);
+        border-radius: 15px; 
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+        <p style="text-align:center;font-weight:bold; color: #2c3e50; margin-bottom: 10px;">Entrez votre/vos prénom(s)</p>
+    
+        <input type="text" id="nomPersonne" placeholder="Votre prénom">
+
+        <div id="sectionPlat" style="border-bottom: 2px dashed #eee; padding-bottom: 20px; margin-bottom: 20px;">
+            <div id="boxConvives" class="convives-box">
+                <label style="font-size: 0.8em; font-weight: bold; color: #8b1e24;">Combien serez-vous ? :</label>
+                <input type="number" id="nbConvives" min="0" step="0.5" placeholder="Adulte = 1, Enfant (-10 ans) = 0.5">
+       
+                <div class="inscription-repas-box">
+                    <p class="question-presence">Présence & couchage :</p>
+                    <div class="repas-flex-group">
+                        <label class="repas-option">
+                            <input type="checkbox" id="checkSoir">
+                            <div class="repas-card">
+                                <span class="emoji">🌙</span>
+                                <span class="label-text">Soir (26/12)</span>
+                            </div>
+                        </label>
+
+                        <label class="repas-option">
+                            <input type="checkbox" id="checkMidi">
+                            <div class="repas-card">
+                                <span class="emoji">☀️</span>
+                                <span class="label-text">Midi (27/12)</span>
+                            </div>
+                        </label>
+
+                        <label class="repas-option">
+                            <input type="checkbox" id="checkJargeau">
+                            <div class="repas-card">
+                                <span class="emoji">🛏️</span>
+                                <span class="label-text">Dort à Jargeau</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="ajouterParticipant()" id="btnInscrire" style="background-color: #8b1e24; color: white; margin-top: 15px; margin-bottom: 5px;">
+                    Valider ma présence
+                </button>
+            </div>
+
+            <p id="msgConvivesOk" style="display:none; color: #1b4332; font-size: 0.85em; text-align: center; font-weight: bold; margin: 10px 0;">
+                ✅ Présence enregistrée
+            </p>
+        
+            <div id="champsPlat">
+                <p style="text-align:center; font-size:0.9em; font-weight:bold; color: #2c3e50; margin-bottom: 10px;">Dites-nous ce que vous apportez !</p>
+                <input type="text" id="nouveauPlat" placeholder="Nom du plat, dessert ou boisson">
+                <p style="text-align:center; font-size:0.85em; font-weight:bold; color: #2c3e50; margin-bottom: 10px;">
+                    Quel type de plat est-ce ? :
+                </p>
+                <div class="plat-categories">
+                    <label class="repas-option">
+                        <input type="radio" name="categoriePlat" value="apero" id="apero">
+                        <div class="repas-card">
+                            <span class="emoji">🍹</span>
+                            <span class="label-text">Apéro</span>
+                        </div>
+                    </label>
+
+                    <label class="repas-option">
+                        <input type="radio" name="categoriePlat" value="entree" id="entree">
+                        <div class="repas-card">
+                            <span class="emoji">🥗</span>
+                            <span class="label-text">Entrée</span>
+                        </div>
+                    </label>
+
+                    <label class="repas-option">
+                        <input type="radio" name="categoriePlat" value="platPrincipal" id="platPrincipal">
+                        <div class="repas-card">
+                            <span class="emoji">🥘</span>
+                            <span class="label-text">Plat</span>
+                        </div>
+                    </label>
+
+                    <label class="repas-option">
+                        <input type="radio" name="categoriePlat" value="dessert" id="dessert">
+                        <div class="repas-card">
+                            <span class="emoji">🍰</span>
+                            <span class="label-text">Dessert</span>
+                        </div>
+                    </label>
+
+                    <label class="repas-option">
+                        <input type="radio" name="categoriePlat" value="autre" id="autre" checked>
+                        <div class="repas-card">
+                            <span class="emoji">📦</span>
+                            <span class="label-text">Autre</span>
+                        </div>
+                    </label>
+                </div>
+                <input type="number" id="nombreParts" min="0" placeholder="Nombre de portions">
+            </div>
+
+            <button onclick="ajouterPlat()" id="btnAjouter" style="background-color: #1b4332;">Valider</button>
+            <button onclick="annulerEdition()" id="btnAnnuler">Annuler</button>
+        </div>
+
+        <div id="sectionAllergies" style="background: #fdf2f2; padding: 15px; border-radius: 10px; border: 1px solid #8b1e24; margin-top: 20px;">
+            <h3 style="margin-top:0; font-size: 1em; color: #8b1e24;">🚫 Allergies & Régimes</h3>
+            <p style="font-size: 0.8em; color: #666;">Une contrainte alimentaire ? (Végétarien, Sans Gluten, Noix...)</p>
+            <input type="text" id="allergieSaisieSeule" placeholder="Séparez vos divers points par une virgule">
+            <button onclick="mettreAJourAllergies()" id="btnAllergie" style="background: #8b1e24; color: white; font-size: 0.9em; margin-top: 5px;">
+                Enregistrer mes préférences
+            </button>
+        </div>
+
+        <div id="sectionLivreDor" style="background: #fff9e6; padding: 15px; border-radius: 10px; border: 1px solid #d4af37;">
+            <h3 style="margin-top:0; font-size: 1em; color: #8b1e24;">📖 Livre d'Or</h3>
+            <textarea id="commentaireSaisieSeule" placeholder="Un petit mot doux ou une info importante (heure d'arrivée, couchage...) ?" style="height: 80px;"></textarea>
+            <button onclick="ajouterCommentaireDirect()" id="btnCom" style="background: #feca57; color: #2c3e50; font-size: 0.9em; margin-top: 5px; font-weight: bold;">
+                Publier mon message
+            </button>
+        </div> 
+    </div>  
+
+    <div class="reponses">
+        <div class="colonne" style="margin-bottom: 20px; text-align: center; border-top-color: var(--dessert); background: rgba(253, 253, 253, 0.92);">
+            <h2 style="text-align:center; color: #8b1e24; margin:0;">🍴 Ce que chacun apporte</h2>
+            <p>Pour le dîner du 26 décembre et le déjeuner du 27 décembre</p>
+        </div>
+        <div class="colonnes">
+            <div class="colonne" id="apero-col" style="border-top-color:var(--apero)"><h3>🍹 Apéro <span id="total-apero" class="total-badge">0</span></h3><div id="aperoListe"></div></div>
+            <div class="colonne" id="entree-col" style="border-top-color:var(--entree)"><h3>🥗 Entrée <span id="total-entree" class="total-badge">0</span></h3><div id="entreeListe"></div></div>
+            <div class="colonne" id="plat-col" style="border-top-color:var(--plat)"><h3>🥘 Plat <span id="total-platPrincipal" class="total-badge">0</span></h3><div id="platListe"></div></div>
+            <div class="colonne" id="dessert-col" style="border-top-color:var(--dessert)"><h3>🍰 Dessert <span id="total-dessert" class="total-badge">0</span></h3><div id="dessertListe"></div></div>
+            <div class="colonne" id="autre-col" style="border-top-color:var(--autre)"><h3>📦 Autre <span id="total-autre" class="total-badge">0</span></h3><div id="autreListe"></div></div>
+            <div class="colonne" id="allergie-col" style="border-top-color: #8b1e24;">
+                <h3>🚫 Allergies/Régimes alimentaires <span id="total-allergies" class="total-badge">0</span></h3>
+                <div id="allergieListe"></div>
+            </div>
+        </div>  
+    </div>
+</div>
+
+<div class="container liste-presents" style="
+    background-color: rgba(255, 253, 240, 0.65);
+    border-radius: 15px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    padding: 20px; 
+    margin-top: 30px;">
+    
+    <div style="background-color: rgba(255, 253, 240, 0.85); padding: 10px; border-radius: 10px; margin-bottom: 20px;">
+        <h2 style="text-align:center; color: #8b1e24; margin:0;">👥 Liste des Présents & Couchages (Jargeau)</h2>
+    </div>
+
+    <div id="listePresents"></div>
+</div>
+
+<div class="container livre-dor-section" style="
+    background-color: rgba(255, 253, 240, 0.65);
+    border-radius: 15px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    padding: 20px; 
+    margin-top: 30px; 
+    margin-bottom: 50px;">
+    
+    <div style="
+        background-color: rgba(255, 253, 240, 0.85); 
+        padding: 10px; 
+        border-radius: 10px; 
+        margin-bottom: 20px;">
+        <h2 style="
+            text-align:center; 
+            color: #8b1e24; 
+            margin:0;
+            margin-bottom: 20px;">📖 Le Livre d'Or</h2>
+    </div>
+
+    <div id="livreDor" 
+        style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        text-align: left;
+        margin-top: 20px;"></div>
+</div>
+
+<div id="pageFAQ" class="container-section" style="display:none; min-height: 50vh;">
+    <div class="section-title-box">
+        <h2>❓ Questions Fréquentes (FAQ)</h2>
+    </div>
+    
+    <div class="faq-container" style="text-align: left; max-width: 800px; margin: 0 auto;">
+        <div class="faq-item" style="margin-bottom: 20px;">
+            <h3 style="color: #8b1e24;">📍 Où ça se passe exactement ?</h3>
+            <p>Les retrouvailles de Noël ont lieu à <strong>Jargeau</strong> pour le dîner du 26 décembre au soir et le déjeuner du 27 décembre au midi.</p>
+        </div>
+
+        <div class="faq-item" style="margin-bottom: 20px;">
+            <h3 style="color: #8b1e24;">🛏️ Comment s'organise le couchage à Jargeau ?</h3>
+            <p>Cochez l'option <strong>« Dort à Jargeau »</strong> dans le formulaire pour que l'on puisse comptabiliser le nombre de couchages nécessaires.</p>
+        </div>
+    
+        <div class="faq-item" style="margin-bottom: 20px;">
+            <h3 style="color: #8b1e24;">🍲 Comment sont organisés les repas ?</h3>
+            <p>Chacun peut indiquer ce qu'il apporte (apéritif, entrée, plat, dessert ou boisson/autre) et le nombre de portions estimées afin d'éviter les doublons et de faciliter l'organisation.</p>
+        </div>
+
+        <div class="faq-item" style="margin-bottom: 20px;">
+            <h3 style="color: #8b1e24;">❓ Pourquoi je ne peux pas modifier mes informations ?</h3>
+            <p>Une inscription faite sur un appareil X ne pourra pas être modifiée sur un appareil Y.<br/> 
+                Il faudra reprendre le même appareil et le même navigateur pour modifier vos informations.</p>
+            <p>Exemple : si vous avez fait votre inscription depuis votre téléphone, vous ne pourrez pas la modifier depuis votre ordinateur.<br/>
+            Pour des raisons techniques, c'est l'identifiant lié à votre navigateur qui permet de reconnaître votre profil.</p>         
+        </div>
+
+        <div class="faq-item" style="margin-bottom: 20px;">
+            <h3 style="color: #8b1e24;">❓ Quelle est la réponse à la Grande Question sur la Vie, l'Univers et le reste ?</h3>
+            <p style="font-size: 2.0em; font-weight: bold; margin: 10px 0; color: #2c3e50;">42</p>
+            <div style="text-align: right; font-size: 0.9em; color: #7f8c8d;">
+                — Deep Thought, <em>Le Guide du voyageur galactique</em>
+            </div>        
+        </div>
+
+        <button onclick="basculerFAQ(false)" style="background: #95a5a6; width: auto; margin: 30px auto; padding: 10px 20px;">⬅️ Retour à l'accueil</button>
+    </div>
+</div>    
+
+<footer class="site-footer">
+    <p>© MS2026 Noël Jargeau | Fait avec ❤️ en famille</p>
+    <p style="margin-top: 10px;">
+        <a href="javascript:void(0)" onclick="basculerFAQ(true)" style="color: #feca57; text-decoration: underline; font-size: 0.9em;">Besoin d'aide ? Consultez la FAQ</a>
+    </p>
+</footer> 
+
+<script src="script.js"></script>
+</body>
+</html>
