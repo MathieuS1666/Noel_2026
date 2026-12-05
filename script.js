@@ -6,7 +6,7 @@
 //===============================================
 
 // URL de l'API (Google Script lié au Sheet Noël 2026) et Date de l'événement (26 déc. 2026)
-const API_URL = "https://script.google.com/macros/s/AKfycbx9BxCvB8JXkXAlsxa5QgQGGsPCiTMXRY0E_p1mrh3KtCN1GOKkozAv0qCkU12SNJDk/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzA2xJuXWnvIWTkcqus7jF7bmHpbc2hovs49OKn2QKncgV6RiB9Nd9HQPKyp8z8pb75/exec";
 const DATE_NOEL = new Date("2026-12-26T18:00:00");
 
 // Variables de stockage
