@@ -59,6 +59,7 @@ async function envoyerDonnees(data) {
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data)
     });
+    return { ok: true };
 }
 
 //===============================================
