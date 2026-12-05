@@ -1,0 +1,511 @@
+/* ============================================================
+   1. VARIABLES ET BASE (THÈME NOËL 2026)
+   ============================================================ */
+:root {
+    --apero: #d4af37;       /* Or festif */
+    --entree: #2d6a4f;      /* Vert sapin clair */
+    --plat: #8b1e24;        /* Rouge bordeaux de Noël */
+    --dessert: #b5651d;     /* Cannelle / pain d'épices */
+    --autre: #1b4332;       /* Vert forêt profond */
+    --success: #1b4332;
+    --christmas-red: #8b1e24;
+    --christmas-green: #1b4332;
+    --gold: #d4af37;
+    --cream-box: rgba(255, 252, 240, 0.88);
+    --dark-header: rgba(27, 50, 38, 0.96);
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background:
+        linear-gradient(rgba(20, 30, 25, 0.45), rgba(20, 30, 25, 0.45)),
+        url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: #2c241b;
+}
+
+/* ============================================================
+   2. HEADER & STATS
+   ============================================================ */
+.header-info {
+    background: var(--dark-header);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    border-bottom: 2px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#countdown {
+    font-weight: bold;
+    color: #feca57;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.85em;
+    align-items: center;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.stat-item b {
+    color: #feca57;
+}
+
+/* --- AJUSTEMENT MOBILE --- */
+@media (max-width: 1000px) {
+    .header-info {
+        position: static;
+        padding: 10px 5px;
+    }
+
+    #countdown {
+        font-size: 1em;
+        margin-bottom: 5px;
+    }
+
+    .stats-bar {
+        gap: 8px;
+    }
+
+    .stat-item {
+        font-size: 0.75em;
+        padding: 3px 8px;
+    }
+}
+
+/* --- STYLE DU BLOC INTRODUCTION --- */
+.intro-box {
+    max-width: 1260px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: var(--cream-box);
+    border-radius: 15px;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.intro-box h1 {
+    color: var(--christmas-red);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 2.2em;
+}
+
+.intro-box p {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.1em;
+    line-height: 1.5;
+    margin-bottom: 0;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================================================
+   3. LAYOUT PRINCIPAL
+   ============================================================ */
+.container {
+    display: flex;
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgba(255, 252, 240, 0.72);
+    border-radius: 12px;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.formulaire {
+    flex: 1;
+    padding: 20px;
+    border-right: 1px solid rgba(212, 175, 55, 0.4);
+    position: sticky;
+    top: 140px;
+    height: fit-content;
+}
+
+.reponses {
+    flex: 3;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   4. FORMULAIRE & INPUTS
+   ============================================================ */
+input[type="text"],
+input[type="number"],
+textarea {
+    padding: 12px;
+    margin: 8px 0;
+    width: 100%;
+    border: 1px solid #c9b99a;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+    background: #fffefa;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--christmas-green);
+    box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.15);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.convives-box {
+    background: #fdf6ec;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 1px solid var(--gold);
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+    width: 100%;
+    display: block;
+    font-size: 1.05em;
+    margin-top: 10px;
+}
+
+button:hover {
+    filter: brightness(1.06);
+}
+
+#btnAjouter {
+    background-color: var(--christmas-green);
+    color: white;
+}
+
+#btnAnnuler {
+    background-color: #95a5a6;
+    color: white;
+    display: none;
+    margin-top: 5px;
+}
+
+/* ============================================================
+   5. CARTES REPAS & CATÉGORIES
+   ============================================================ */
+.repas-flex-group,
+.plat-categories {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.repas-option {
+    cursor: pointer;
+    flex: 1;
+    min-width: 85px;
+    max-width: 140px;
+}
+
+.repas-option input {
+    display: none;
+}
+
+.repas-card {
+    background: white;
+    border: 2px solid #dcd3c2;
+    border-radius: 12px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.repas-card .emoji {
+    font-size: 1.45em;
+    margin-bottom: 4px;
+}
+
+.repas-card .label-text {
+    font-size: 0.85em;
+    font-weight: 600;
+    text-align: center;
+}
+
+.repas-option input:checked + .repas-card {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+.repas-flex-group input:checked + .repas-card {
+    border-color: var(--christmas-red);
+    background-color: #fdf0f1;
+}
+
+.repas-flex-group input:checked + .repas-card .label-text {
+    color: var(--christmas-red);
+}
+
+.plat-categories input:checked + .repas-card {
+    border-color: var(--christmas-green);
+    background-color: #eaf5ef;
+}
+
+.plat-categories input:checked + .repas-card .label-text {
+    color: var(--christmas-green);
+}
+
+/* ============================================================
+   6. AFFICHAGE DES RÉSULTATS & PRÉSENTS
+   ============================================================ */
+.colonnes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    width: 100%;
+}
+
+@media (min-width: 600px) {
+    .colonnes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .colonnes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.colonne {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e6dec8;
+    border-top: 5px solid #ccc;
+}
+
+.plat-item {
+    padding: 10px;
+    background: rgba(255, 249, 224, 0.85);
+    margin: 8px 0;
+    border-radius: 6px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.0em;
+    border-left: 4px solid var(--christmas-green);
+}
+
+.badge-present {
+    display: inline-block;
+    background: #fffefa;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 12px;
+    font-size: 1.0em;
+    border: 1px solid var(--gold);
+    vertical-align: top;
+    height: fit-content;
+}
+
+.liste-presents {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* ============================================================
+   7. LIVRE D'OR
+   ============================================================ */
+.liste-presents,
+.livre-dor-section {
+    width: 100%;
+    max-width: 1300px;
+    margin: 30px auto !important;
+    background: var(--cream-box);
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.livre-dor-section h2 {
+    position: relative;
+    margin: 0 auto 30px auto !important;
+    padding-bottom: 15px;
+    text-align: center;
+    color: var(--christmas-red);
+}
+
+.livre-dor-section h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.com-card {
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-left: 4px solid var(--christmas-red) !important;
+}
+
+/* ============================================================
+   8. PETITS ÉLÉMENTS & ESPACEMENT
+   ============================================================ */
+.total-badge {
+    float: right;
+    background: #f3ead3;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7em;
+    color: var(--christmas-red);
+    font-weight: bold;
+}
+
+.btn-action,
+.btn-edit-small {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.05em;
+    padding: 2px 4px;
+    width: auto;
+    display: inline-block;
+    transition: transform 0.2s;
+    margin-top: 0;
+}
+
+.btn-action:hover,
+.btn-edit-small:hover {
+    transform: scale(1.2);
+}
+
+.inscription-repas-box,
+#champsPlat,
+.preferences-alimentaires,
+.liste-presents,
+.livre-dor-section {
+    margin-bottom: 30px !important;
+}
+
+.formulaire > div {
+    margin-bottom: 25px;
+}
+
+.formulaire > div:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   9. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1000px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .formulaire {
+        border-right: none;
+        margin-bottom: 20px;
+        position: static !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .plat-categories {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .plat-categories .repas-option {
+        flex: 0 1 30%;
+    }
+}
+
+/* ============================================================
+   10. HARMONISATION FINALE & FOOTER FESTIF
+   ============================================================ */
+.container-section {
+    width: 95%;
+    max-width: 1260px;
+    margin: 30px auto !important;
+    background-color: var(--cream-box) !important;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.section-title-box {
+    background-color: rgba(255, 253, 240, 0.9);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.section-title-box h2 {
+    color: var(--christmas-red);
+    margin: 0;
+}
+
+.site-footer {
+    background-color: #14241c !important;
+    color: #ffffff !important;
+    padding: 35px 0;
+    text-align: center;
+    width: 100%;
+    margin-top: 50px;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+    position: relative;
+    z-index: 100;
+}
+
+.site-footer p {
+    margin: 0;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    font-size: 0.9em;
+}
