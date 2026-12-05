@@ -194,7 +194,7 @@ async function ajouterParticipant() {
         return;
     }
     if (isNaN(convives) || convives <= 0) {
-        alert("Veuillez indiquer combien de personnes seront présentes (ex: 1 ou 1.5).");
+        alert("Veuillez indiquer combien de personnes seront présentes (ex: 1 ou 2).");
         return;
     }
     if (!soir && !midi && !jargeau) {
