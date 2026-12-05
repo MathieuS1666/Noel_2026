@@ -14,8 +14,8 @@
         <h3 style="margin-top:0;">👥 <span id="titreModalConvives"></span></h3>
         
         <label style="font-size:0.8em; color:gray;">Combien serez-vous ? :</label>
-        <input type="number" id="editNbConvives" min="0" step="0.5" style="width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
-        <p style="font-size:0.75em; color:gray; margin-top:-5px; margin-bottom:15px;">Adulte = 1, Enfant (-10 ans) = 0.5</p>
+        <input type="number" id="editNbConvives" min="0" step="1" style="width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc;">
+        <p style="font-size:0.75em; color:gray; margin-top:-5px; margin-bottom:15px;">Adulte ou enfant = 1</p>
 
         <label style="font-size:0.8em; color:gray; font-weight:bold;">Présences & couchage (Jargeau) :</label>
         <div style="display:flex; justify-content: space-around; flex-wrap:wrap; gap:8px; background:#f9f9f9; padding:10px; border-radius:5px; border:1px solid #eee; margin-top:5px;">
@@ -107,7 +107,7 @@
         <div id="sectionPlat" style="border-bottom: 2px dashed #eee; padding-bottom: 20px; margin-bottom: 20px;">
             <div id="boxConvives" class="convives-box">
                 <label style="font-size: 0.8em; font-weight: bold; color: #8b1e24;">Combien serez-vous ? :</label>
-                <input type="number" id="nbConvives" min="0" step="0.5" placeholder="Adulte = 1, Enfant (-10 ans) = 0.5">
+                <input type="number" id="nbConvives" min="0" step="1" placeholder="Chaque personne compte pour 1">
        
                 <div class="inscription-repas-box">
                     <p class="question-presence">Présence & couchage :</p>
